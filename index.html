@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tower Sort — Sorting Visualizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="title-wrap">
+    <h1>SORTING VISUALIZER</h1>
+    <div class="subtitle">Sorting Visual</div>
+  </div>
+</header>
+
+<main>
+
+ 
+  <div class="algo-row">
+    <button class="algo-btn active" data-algo="bubble">Bubble Sort</button>
+    <button class="algo-btn" data-algo="selection">Selection Sort</button>
+    <button class="algo-btn" data-algo="insertion">Insertion Sort</button>
+    <button class="algo-btn" data-algo="quick">Quick Sort</button>
+    <button class="algo-btn" data-algo="merge">Merge Sort</button>
+  </div>
+
+ 
+  <div class="controls">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Towers</span>
+      <input type="range" id="size-slider" min="8" max="80" value="30">
+      <span class="slider-val" id="size-val">30</span>
+    </div>
+    <div class="sep"></div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Speed</span>
+      <input type="range" id="speed-slider" min="1" max="10" value="5">
+      <span class="slider-val" id="speed-val">5</span>
+    </div>
+    <div class="sep"></div>
+    <div class="ctrl-group" style="gap:8px">
+      <button class="btn btn-new" id="gen-btn">⟳ New</button>
+      <button class="btn btn-sort" id="sort-btn">▶ Sort</button>
+      <button class="btn btn-step" id="step-btn">▷ Step</button>
+      <button class="btn btn-stop" id="stop-btn" disabled>■ Stop</button>
+    </div>
+  </div>
+
+ 
+  <div class="stage-header">
+    <div class="algo-title" id="algo-title">BUBBLE SORT</div>
+    <div class="complexity" id="complexity-info">
+      Time: <span>O(n²)</span> &nbsp;·&nbsp; Space: <span>O(1)</span> &nbsp;·&nbsp; Stable: <span>YES</span>
+    </div>
+  </div>
+
+
+  <div class="progress-wrap"><div id="progress-bar"></div></div>
+
+ 
+  <div class="stage">
+    <div id="tower-container"></div>
+    <div class="ground"></div>
+  </div>
+
+  
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:linear-gradient(180deg,#c83a3a,#5a1010)"></div>Unsorted
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:linear-gradient(180deg,#f055c8,#701060)"></div>Comparing
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:linear-gradient(180deg,#f5e642,#806808)"></div>Swapping
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:linear-gradient(180deg,#42f5c8,#0a7060)"></div>Sorted
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:linear-gradient(180deg,#ff7030,#801808)"></div>Pivot
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:linear-gradient(180deg,#a0d0ff,#203880)"></div>Active / Key
+    </div>
+  </div>
+
+ 
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Comparisons</div>
+      <div class="stat-val" id="s-compare">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Swaps</div>
+      <div class="stat-val" id="s-swap">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Array Reads</div>
+      <div class="stat-val" id="s-access">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Passes</div>
+      <div class="stat-val" id="s-pass">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Time</div>
+      <div class="stat-val" id="s-time">0.00s</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Status</div>
+      <div class="stat-val" id="s-status" style="font-size:.85rem;color:var(--text2)">IDLE</div>
+    </div>
+  </div>
+
+  
+  <div class="log-box" id="log-box">
+    ❧ Welcome to <span class="hi">Tower Sort</span>. Select an algorithm, configure the array, and press <span class="hi">Sort</span>.
+  </div>
+
+</main>
+
+
+<script src="script.js"> </script>
+
+</body>
+
+</html>
